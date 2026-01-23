@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Solar System Simulator</title>
+<style>
+  body { margin: 0; background: black; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="solarSystem"></canvas>
+<script>
+const canvas = document.getElementById('solarSystem');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const centerX = canvas.width/2;
+const centerY = canvas.height/2;
+
+// Quyosh
+const sun = { radius: 40, color: 'yellow' };
+
+// Sayyoralar
+const planets = [
+  { name:'Merkuriy', radius: 5, distance: 60, angle: 0, speed: 0.04, color:'gray' },
+  { name:'Venera', radius: 8, distance: 90, angle: 0, speed: 0.015, color:'orange' },
+  { name:'Yer', radius: 10, distance: 130, angle: 0, speed: 0.01, color:'blue' },
+  { name:'Mars', radius: 7, distance: 170, angle: 0, speed: 0.008, color:'red' },
+  { name:'Yupiter', radius: 20, distance: 220, angle: 0, speed: 0.004, color:'brown' },
+  { name:'Saturn', radius: 18, distance: 280, angle: 0, speed: 0.003, color:'gold' },
+  { name:'Uran', radius: 14, distance: 340, angle: 0, speed: 0.002, color:'lightblue' },
+  { name:'Neptun', radius: 14, distance: 400, angle: 0, speed: 0.0015, color:'darkblue' },
+];
+
+function drawSun() {
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, sun.radius, 0, Math.PI*2);
+  ctx.fillStyle = sun.color;
+  ctx.fill();
+}
+
+function drawPlanets() {
+  planets.forEach(p => {
+    const x = centerX + p.distance * Math.cos(p.angle);
+    const y = centerY + p.distance * Math.sin(p.angle);
+
+    // Sayyorani chizish
+    ctx.beginPath();
+    ctx.arc(x, y, p.radius, 0, Math.PI*2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+
+    // Sayyora nomini pastda yozish
+    ctx.fillStyle = 'white';
+    ctx.font = '14px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(p.name, x, y + p.radius + 15);
+
+    p.angle += p.speed; // aylanish
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawSun();
+  drawPlanets();
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+</body>
+</html>
